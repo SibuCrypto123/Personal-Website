@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sibulele Kulati | Personal Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Verdana, sans-serif;
+      background-color: #f0f4ff;
+      color: #222;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      background: linear-gradient(135deg, #2196f3, #9c27b0);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 3em;
+    }
+
+    header p {
+      font-style: italic;
+      margin-top: 10px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      background-color: #1a237e;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    nav a:hover {
+      background-color: #3949ab;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    section {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      background-color: #e3eafc;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 14px;
+    }
+
+    #chart-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    footer {
+      text-align: center;
+      background-color: #1a237e;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media(max-width: 600px) {
+      nav {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      header {
+        padding: 35px 15px;
+      }
+
+      header h1 {
+        font-size: 2em;
+      }
+
+      nav a {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Sibulele Kulati</h1>
+  <p>Learning Web Development | Beginner-Friendly Project</p>
+</header>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#data">Data</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<main>
+  <section id="about">
+    <h2>About Me</h2>
+    <p>Hello! I am Sibulele Kulati. I am new to web development and I’m creating this personal website to practice HTML, CSS, and working with public APIs. My goal is to make simple, clear, and functional websites while learning step by step.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div class="skill">HTML</div>
+      <div class="skill">CSS</div>
+      <div class="skill">Flexbox</div>
+      <div class="skill">Responsive Design</div>
+      <div class="skill">API Basics</div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p>This is my main project for now: a beginner-friendly personal website where I practice layout, styling, and integrating live data charts.</p>
+  </section>
+
+  <section id="data">
+    <h2>Public Open Data Visualization</h2>
+    <p>This chart displays global COVID-19 statistics fetched from a public API. It shows real-world data and how it can be visualized in a website.</p>
+    <p><strong>Data Source:</strong> disease.sh – Open COVID-19 Data API</p>
+    <p id="loading">Loading data...</p>
+    <div id="chart-box">
+      <canvas id="covidChart"></canvas>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:sibulelekulati3@gmail.com">sibulelekulati3@gmail.com</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Sibulele Kulati | Beginner Web Project</p>
+</footer>
+
+<script>
+  fetch("https://disease.sh/v3/covid-19/all")
+    .then(response => response.json())
+    .then(data => {
+      document.getElementById("loading").style.display = "none";
+
+      const ctx = document.getElementById("covidChart").getContext("2d");
+
+      new Chart(ctx, {
+        type: "bar",
+        data: {
+          labels: ["Cases", "Recovered", "Deaths"],
+          datasets: [{
+            label: "Global COVID-19 Stats",
+            data: [data.cases, data.recovered, data.deaths],
+            backgroundColor: ["#2196f3", "#673ab7", "#e53935"]
+          }]
+        },
+        options: {
+          responsive: true
+        }
+      });
+    })
+    .catch(() => {
+      document.getElementById("loading").innerText = "Error loading data from API.";
+    });
+</script>
+
+</body>
+</html>
+
